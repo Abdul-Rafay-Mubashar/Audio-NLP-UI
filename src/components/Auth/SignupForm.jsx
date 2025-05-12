@@ -9,7 +9,7 @@ const SignupForm = ({ onLoginClick }) => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [country, setCountry] = useState('');
-  const [admin, setAdmin] = useState(false); // make it false at the end
+  const [admin, setAdmin] = useState(false); // make it true for registring teacher for testing only
 
 
   const handleSubmit = async (e) => {
