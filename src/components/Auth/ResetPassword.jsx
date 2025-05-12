@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import axios from 'axios';
+
 import { FaLock, FaEye, FaEyeSlash } from 'react-icons/fa';
 
 const ResetPassword = ({ email, onBackToLogin }) => {
@@ -7,13 +9,46 @@ const ResetPassword = ({ email, onBackToLogin }) => {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
+    var email = localStorage.getItem('email');
     e.preventDefault();
     if (newPassword !== confirmPassword) {
       alert("Passwords don't match!");
       return;
     }
-    // Add your password reset logic here
+    try {
+      const response = await axios.post('/api/users/resetpassword/', {
+        email,
+        newPassword,
+      },
+        {
+          headers: {
+            'Content-Type': 'application/json',
+          },
+        });
+      if (response.status === 200) {
+        localStorage.removeItem(email);
+        alert("Password updated");
+        onBackToLogin()
+
+      }
+    } catch (error) {
+      if (error.response) {
+        if (error.response.status === 404) {
+          alert(error.response.data.detail);
+        }
+        else if (error.response.status === 500) {
+          alert(error.response.data.detail);
+        }
+      }
+      else if (error.request) {
+        alert("Network Error")
+      }
+      else {
+        alert("An unexpected error occurred: ");
+      }
+    }
+
     console.log(`Password reset for ${email}`);
     onBackToLogin();
   };
@@ -21,7 +56,7 @@ const ResetPassword = ({ email, onBackToLogin }) => {
   return (
     <div className="form-container">
       <h1>Reset Password</h1>
-      
+
       <form onSubmit={handleSubmit}>
         <div className="input-group">
           <div className="input-field">
@@ -33,7 +68,7 @@ const ResetPassword = ({ email, onBackToLogin }) => {
               onChange={(e) => setNewPassword(e.target.value)}
               required
             />
-            <span 
+            <span
               className="password-toggle"
               onClick={() => setShowPassword(!showPassword)}
             >
@@ -41,7 +76,7 @@ const ResetPassword = ({ email, onBackToLogin }) => {
             </span>
           </div>
         </div>
-        
+
         <div className="input-group">
           <div className="input-field">
             <FaLock className="input-icon" />
@@ -52,7 +87,7 @@ const ResetPassword = ({ email, onBackToLogin }) => {
               onChange={(e) => setConfirmPassword(e.target.value)}
               required
             />
-            <span 
+            <span
               className="password-toggle"
               onClick={() => setShowConfirmPassword(!showConfirmPassword)}
             >
@@ -60,14 +95,14 @@ const ResetPassword = ({ email, onBackToLogin }) => {
             </span>
           </div>
         </div>
-        
+
         <button type="submit" className="auth-primary-btn">
           Save Password
         </button>
       </form>
-      
-      <button 
-        onClick={onBackToLogin} 
+
+      <button
+        onClick={onBackToLogin}
         className="auth-secondary-btn"
       >
         Back to login

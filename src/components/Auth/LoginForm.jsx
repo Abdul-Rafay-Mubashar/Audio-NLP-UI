@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { FcGoogle } from 'react-icons/fc';
 import { FaFacebook, FaTwitter, FaInstagram, FaEnvelope, FaLock } from 'react-icons/fa';
 import { useNavigate } from 'react-router-dom';
+import axios from 'axios';
 
 const LoginForm = ({ onSignupClick, onForgotPasswordClick, onLoginClick }) => {
   const [email, setEmail] = useState('');
@@ -15,30 +16,38 @@ const LoginForm = ({ onSignupClick, onForgotPasswordClick, onLoginClick }) => {
         return;
     }
     try {
-        const response = await fetch('../Auth/LoginForm.jsx', {
-            method: 'POST',
+          const response = await axios.post('/api/users/login/', {
+              email,
+              password,
+          }, 
+          {
             headers: {
-                'Content-Type': 'application/json',
+              'Content-Type': 'application/json',
             },
-            body: JSON.stringify({ email, password }),
-        });
+          });
+        if (response.status === 200) {
+            localStorage.setItem('authToken', response.data.access_token);
+            alert("Login Sucessful");
 
-        const data = await response.json();
-
-        if (!response.ok) {
-            throw new Error(data.message || 'Login failed');
         }
-         // Store the authentication token (adjust based on your auth system)
-        localStorage.setItem('authToken', data.token);
-        // Optional: Store user data
-        localStorage.setItem('user', JSON.stringify(data.user));
-        console.log('Login successful:', data);
-        // Redirect to home page
-        navigate('../Homepage/HeroSection.jsx');
-        
     } catch (error) {
-        console.error('Login error:', error);
-        alert(error.message || 'An error occurred during login');
+      if(error.response){
+        if (error.response.status === 401) {
+          alert(error.response.data.detail);
+        }
+        else if (error.response.status === 404) {
+          alert(error.response.data.detail);
+        }
+        else if (error.response.status === 500) {
+          alert(error.response.data.detail);
+        }
+      }
+      else if(error.request){
+        alert("Network Error")
+      }
+      else {
+        alert("An unexpected error occurred: ");
+      }
     }
 };
 
@@ -108,7 +117,7 @@ const handleSocialLogin = async (provider, response) => {
           <button onClick={onForgotPasswordClick} className="links-btn">Forgotten Password?</button>
         </div>
         
-        <button onClick={onLoginClick} type="submit" className="submit-btn">Login</button>
+        <button onClick={handleSubmit} type='button' className="submit-btn">Login</button>
       </form>
       
       <div className="social-login">

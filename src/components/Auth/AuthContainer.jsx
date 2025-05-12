@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import LoginForm from './LoginForm';
 import SignupForm from './SignupForm';
 import ForgotPassword from './ForgotPassword';
 import ResetPassword from './ResetPassword';
+import ForgetOTP from './ForgetOTP';
 import './Auth.css';
 
 const AuthContainer = () => {
@@ -13,11 +14,8 @@ const AuthContainer = () => {
   const switchToSignup = () => setActiveForm('signup');
   const switchToLogin = () => setActiveForm('login');
   const switchToForgotPassword = () => setActiveForm('forgot');
-  const switchToResetPassword = (email) => {
-    setEmail(email);
-    setActiveForm('reset');
-  };
-
+  const switchToForgotOTP = () => setActiveForm('forgetotp');
+  const switchToResetPassword = () => setActiveForm('reset');
   return (
     <div className="auth-container">
       {/* Left Side - Slogan */}
@@ -31,6 +29,7 @@ const AuthContainer = () => {
       </div>
 
       <div className="slogan-content">
+          <button onClick={switchToForgotOTP}>Press</button>
           <h2>Welcome to Our Platform</h2>
           <p>Revolutionizing learning with the "power of voice and Artificial Intelligence."</p>
         </div>
@@ -53,10 +52,14 @@ const AuthContainer = () => {
         {activeForm === 'forgot' && (
           <ForgotPassword 
             onBackToLogin={switchToLogin}
-            onEmailSubmitted={switchToResetPassword}
+            onEmailSubmitted={switchToForgotOTP}
           />
         )}
-        
+        {activeForm === 'forgetotp' && (
+          <ForgetOTP 
+            onBackToLogin={switchToLogin} moveToReset={switchToResetPassword}
+          />
+        )}
         {activeForm === 'reset' && (
           <ResetPassword email={email} onBackToLogin={switchToLogin} />
         )}

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import axios from 'axios';
 import { FcGoogle } from 'react-icons/fc';
 import { FaFacebook, FaTwitter, FaInstagram, FaUser, FaEnvelope, FaLock, FaGlobe } from 'react-icons/fa';
 
@@ -8,11 +9,52 @@ const SignupForm = ({ onLoginClick }) => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [country, setCountry] = useState('');
+  const [admin, setAdmin] = useState(false); // make it false at the end
 
-  const handleSubmit = (e) => {
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // Add signup logic here
-    console.log('Signup submitted:', { firstName, lastName, email, password, country });
+    
+      var first_name = firstName
+      var last_name = lastName
+      var is_admin = admin
+  
+    try {
+      const response = await axios.post('/api/users/adduser/', {
+          first_name,
+          last_name,
+          is_admin,
+          email,
+          password
+        },
+        {
+          headers: {
+            'Content-Type': 'application/json',
+          },
+        });
+      console.log(response)
+      if (response.status === 201) {
+        localStorage.setItem('authToken', response.data.access_token);
+        alert("User Created");
+
+      }
+    } catch (error) {
+      console.log(error)
+      if(error.response){
+        if (error.response.status === 409) {
+          alert(error.response.data.detail);
+        }
+        else if (error.response.status === 500) {
+          alert(error.response.data.detail);
+        }
+      }
+      else if(error.request){
+        alert("Network Error")
+      }
+      else {
+        alert("An unexpected error occurred: ");
+      }
+    }
   };
 
   const handleSocialLogin = (provider) => {
@@ -23,24 +65,24 @@ const SignupForm = ({ onLoginClick }) => {
   return (
     <div className="form-container">
       <h1>Start For Free</h1>
-      
+
       <form onSubmit={handleSubmit}>
         <div className="form-row">
           <div className="input-field">
             <FaUser className="input-icon" />
-            <input 
-              type="text" 
+            <input
+              type="text"
               placeholder='First Name'
               value={firstName}
               onChange={(e) => setFirstName(e.target.value)}
               required
             />
           </div>
-          
+
           <div className="input-field">
             <FaUser className="input-icon" />
-            <input 
-              type="text" 
+            <input
+              type="text"
               placeholder='Last Name'
               value={lastName}
               onChange={(e) => setLastName(e.target.value)}
@@ -48,11 +90,11 @@ const SignupForm = ({ onLoginClick }) => {
             />
           </div>
         </div>
-        
+
         <div className="input-field">
           <FaEnvelope className="input-icon" />
-          <input 
-            type="email" 
+          <input
+            type="email"
             placeholder='Email'
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -74,47 +116,47 @@ const SignupForm = ({ onLoginClick }) => {
             <option value="Australia">Australia</option>
           </select>
         </div>
-        
+
         <div className="input-field">
           <FaLock className="input-icon" />
-          <input 
+          <input
             type="password"
-            placeholder='Password' 
+            placeholder='Password'
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
           />
         </div>
-        
-        <button type="submit" className="submit-btn">Sign Up</button>
+
+        <button type="button" onClick={handleSubmit} className="submit-btn">Sign Up</button>
       </form>
 
       <div className="social-login">
         <p className="divider">Or sign up with</p>
         <div className="social-icons">
-          <button 
-            className="social-btn google" 
+          <button
+            className="social-btn google"
             onClick={() => handleSocialLogin('Google')}
             aria-label="Sign up with Google"
           >
             <FcGoogle />
           </button>
-          <button 
-            className="social-btn facebook" 
+          <button
+            className="social-btn facebook"
             onClick={() => handleSocialLogin('Facebook')}
             aria-label="Sign up with Facebook"
           >
             <FaFacebook />
           </button>
-          <button 
-            className="social-btn twitter" 
+          <button
+            className="social-btn twitter"
             onClick={() => handleSocialLogin('Twitter')}
             aria-label="Sign up with Twitter"
           >
             <FaTwitter />
           </button>
-          <button 
-            className="social-btn instagram" 
+          <button
+            className="social-btn instagram"
             onClick={() => handleSocialLogin('Instagram')}
             aria-label="Sign up with Instagram"
           >
@@ -122,7 +164,7 @@ const SignupForm = ({ onLoginClick }) => {
           </button>
         </div>
       </div>
-      
+
       <p className="switch-form">
         Already have account? <button onClick={onLoginClick} className="link-btn">Login</button>
       </p>
