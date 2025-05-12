@@ -51,7 +51,7 @@ const ForgotOTP = ({ onBackToLogin, moveToReset }) => {
         <div className="form-group">
           <input 
             type="email" 
-            placeholder='Email'
+            placeholder='Enter OTP'
             value={otp}
             onChange={(e) => setOTP(e.target.value)}
             required
