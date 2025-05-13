@@ -18,55 +18,55 @@ const AuthContainer = () => {
   const switchToResetPassword = () => setActiveForm('reset');
   return (
     <div className="auth-container">
-      {/* Left Side - Slogan */}
-      <div className="auth-slogan">
-          <div className="slogan-image">
-        <img 
-          src="/images/learning-platform.png" 
-          alt="Modern learning platform with AI technology"
-          className="slogan-img"
-        />
-      </div>
-
-      <div className="slogan-content">
-          <button onClick={switchToForgotOTP}>Press</button>
-          <h2>Welcome to Our Platform</h2>
-          <p>Revolutionizing learning with the "power of voice and Artificial Intelligence."</p>
-        </div>
-      </div>
-      
       {/* Right Side - Forms */}
-      <div className="auth-forms">
-        {activeForm === 'login' && (
-          <LoginForm 
-            onSignupClick={switchToSignup} 
-            onForgotPasswordClick={switchToForgotPassword}
-            onLoginClick={switchToHeroSection}
-          />
-        )}
-        
-        {activeForm === 'signup' && (
-          <SignupForm onLoginClick={switchToLogin} />
-        )}
-        
-        {activeForm === 'forgot' && (
-          <ForgotPassword 
-            onBackToLogin={switchToLogin}
-            onEmailSubmitted={switchToForgotOTP}
-          />
-        )}
-        {activeForm === 'forgetotp' && (
-          <ForgetOTP 
-            onBackToLogin={switchToLogin} moveToReset={switchToResetPassword}
-          />
-        )}
-        {activeForm === 'reset' && (
-          <ResetPassword email={email} onBackToLogin={switchToLogin} />
-        )}
+      <div className='auth-forms-container'>
+        <div className="auth-slogan">
+          <div className="slogan-image">
+            <img
+              src="/images/learning-platform.png"
+              alt="Modern learning platform with AI technology"
+              className="slogan-img"
+            />
+          </div>
 
-        {activeForm === 'herosection' &&(
-          <LoginForm onLogin={switchToHeroSection} />
-        )}
+          <div className="slogan-content">
+            <h2>Welcome to Our Platform</h2>
+            <p>Revolutionizing learning with the "power of voice and Artificial Intelligence."</p>
+          </div>
+        </div>
+        <div className="auth-forms">
+
+          {activeForm === 'login' && (
+            <LoginForm
+              onSignupClick={switchToSignup}
+              onForgotPasswordClick={switchToForgotPassword}
+              onLoginClick={switchToHeroSection}
+            />
+          )}
+
+          {activeForm === 'signup' && (
+            <SignupForm onLoginClick={switchToLogin} />
+          )}
+
+          {activeForm === 'forgot' && (
+            <ForgotPassword
+              onBackToLogin={switchToLogin}
+              onEmailSubmitted={switchToForgotOTP}
+            />
+          )}
+          {activeForm === 'forgetotp' && (
+            <ForgetOTP
+              onBackToLogin={switchToLogin} moveToReset={switchToResetPassword}
+            />
+          )}
+          {activeForm === 'reset' && (
+            <ResetPassword email={email} onBackToLogin={switchToLogin} />
+          )}
+
+          {activeForm === 'herosection' && (
+            <LoginForm onLogin={switchToHeroSection} />
+          )}
+        </div>
       </div>
     </div>
   );

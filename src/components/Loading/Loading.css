@@ -1,0 +1,57 @@
+.spinner-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    /* Full screen height */
+    background-color: gray;
+    /* Optional background */
+    min-width: 100vw;
+    position: fixed;
+    z-index: 5;
+    opacity: 0.6;
+    margin-right: 50%;
+}
+
+.spinner {
+    width: 60px;
+    height: 60px;
+    border: 6px solid #e0e0e0;
+    border-top: 6px solid #3498db;
+    /* Blue top */
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+
+
+/* Spinner animation */
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+@media (max-width: 768px) {
+    .spinner-container {
+        min-height: 100vh;
+        margin-right: 0%;
+        position: absolute;
+        margin-bottom: 38vh;
+
+    }
+
+}
+
+
+@media (max-width: 600px) {
+    .spinner-container {
+        min-height: 100vh;
+        margin-right: 0%;
+        position: absolute;
+        margin-bottom: 42vh;
+
+    }
+
+}
