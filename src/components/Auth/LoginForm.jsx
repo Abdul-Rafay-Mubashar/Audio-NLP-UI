@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { FcGoogle } from 'react-icons/fc';
 import { FaFacebook, FaTwitter, FaInstagram, FaEnvelope, FaLock } from 'react-icons/fa';
 import { useNavigate } from 'react-router-dom';
@@ -170,7 +171,7 @@ const LoginForm = ({ onSignupClick, onForgotPasswordClick, onLoginClick }) => {
         </form>
 
         <div className="social-login">
-          <p className="divider">Or continue with</p>
+          <p className="divider">Or continue as <Link to="/teacherauth"> teacher</Link></p>
           <div className="social-icons">
             <button
               className="social-btn google"

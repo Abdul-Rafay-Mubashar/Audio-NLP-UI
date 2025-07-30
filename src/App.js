@@ -7,6 +7,13 @@ import FeaturesSection from './components/Homepage/FeaturesSection';
 import FeedbackSection from './components/Homepage/FeedbackSection';
 import Footer from './components/Homepage/Footer';
 import AuthContainer from './components/Auth/AuthContainer';
+import Login from './components/AuthTeacher/Login';
+import Navbars from './components/AuthTeacher/dummynavbar.jsx';
+
+import Recording from './components/TeacherPannel/Recording.jsx';
+import Panel1 from './components/TeacherPannel/Panel1.jsx';
+import Course from './components/TeacherPannel/Course.jsx'
+import Dashboard from './components/TeacherPannel/Dashboard.jsx';
 import './App.css';
 
 function App() {
@@ -49,7 +56,18 @@ function App() {
           
           {/* Default redirect */}
           <Route path="/" element={<Navigate to={isAuthenticated ? "/" : "/Authentication"} replace />} />
+                {/* Protected Teacher Dashboard */}
+          <Route path="/teacherauth" element={<Login />} />
+          <Route path="/homes" element={<Navbars />} />
+
+          <Route path="/recordlecture" element={<Panel1 />} />
+          <Route path="/recordpage" element={<Recording />} />
+          <Route path="/courses" element={<Course />} />
+          <Route path="/dashboard" element={<Dashboard />} />
+
+
         </Routes>
+        
       </div>
     </Router>
   );
