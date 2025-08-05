@@ -79,9 +79,10 @@ function EditNotesSubmit() {
       })
       console.log(response)
       if (response.status===200){
-
-      }
       setLoading(false)
+      navigate('/edit-notes', { state: { notesId: id } });
+      }
+
 
 
     } catch (error) {

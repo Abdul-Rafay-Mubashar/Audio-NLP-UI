@@ -149,6 +149,7 @@ useEffect(()=>{
                         blobUrl={pdf.blob_url}
                         name={pdf.notes_name}
                         id={pdf.notes_id}
+                        teacher={isTeacher}
                     />
                 )))}
             </div>

@@ -46,7 +46,7 @@ const QuizAttempetor = ({ initialQuizDatas }) => {
         })
       console.log(response)
       setLoading(false)
-      // navigate('/homes')
+      navigate('/homes')
     } catch (error) {
       if (error.response) {
         if (error.response.status === 401) {

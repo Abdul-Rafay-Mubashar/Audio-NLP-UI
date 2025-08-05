@@ -252,7 +252,9 @@ const QuizEditor = ({ initialQuizData }) => {
       )
       console.log(response)
       setLoading(false)
-      navigate('/homes')
+      localStorage.setItem("date",response.data.quiz_info.date )
+      localStorage.setItem("time",response.data.quiz_info.time )
+      navigate('/editquiz', { state: { initialQuizData: response.data.mcqs } })
 
     } catch (error) {
       if (error.response) {

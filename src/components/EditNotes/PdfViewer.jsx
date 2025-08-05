@@ -8,7 +8,7 @@ import './PdfViewer.css'; // Import the CSS file
 import { useLocation, useNavigate } from 'react-router-dom';
 
 
-const PdfViewer = ({ pdfUrl, title, wordUrl, subject, blobUrl, name, id }) => {
+const PdfViewer = ({ pdfUrl, title, wordUrl, subject, blobUrl, name, id, teacher }) => {
     const [isConverting, setIsConverting] = useState(false);
     const defaultLayoutPluginInstance = defaultLayoutPlugin();
     const navigate = useNavigate();
@@ -55,6 +55,7 @@ const PdfViewer = ({ pdfUrl, title, wordUrl, subject, blobUrl, name, id }) => {
                     </Worker> */}
                 </div>
                 <div className="pdf-controls">
+                    {teacher === true?
                     <button 
                         onClick={handleEdit} 
                         disabled={isConverting}
@@ -62,7 +63,7 @@ const PdfViewer = ({ pdfUrl, title, wordUrl, subject, blobUrl, name, id }) => {
                         title="Convert PDF to Word document"
                     >
                         Edit Notes
-                    </button>
+                    </button>:null}
                     <button 
                         onClick={handleDownload} 
                         disabled={isConverting}
