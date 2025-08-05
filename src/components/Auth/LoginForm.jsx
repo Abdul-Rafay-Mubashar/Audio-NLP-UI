@@ -18,6 +18,32 @@ const LoginForm = ({ onSignupClick, onForgotPasswordClick, onLoginClick }) => {
   const [sucess, setSucess] = useState(false);
   const [msg, setMsg] = useState(undefined);
   const [type, setType] = useState(undefined);
+  const [body, setbody] = useState(false);
+
+
+    const getUserStatus = async() => {
+    try {
+    const token = localStorage.getItem('authToken');
+     const response = await axios.get('/api/teacher/getteacherbyJWT', {
+        headers: {
+          'Authorization': `Bearer ${token}`,
+        },
+        
+        
+      })
+      console.log("Teacher is active")
+      const user = response.data
+      if (user.is_admin){
+        navigate('/homes')
+        return
+      }
+        navigate('/homes')
+
+    } catch (error) {
+      console.log("Expired authcode or local storage empty")
+      setbody(true)
+  }
+  }
 
   useEffect(()=>{
     if(sucess===true){
@@ -31,6 +57,9 @@ const LoginForm = ({ onSignupClick, onForgotPasswordClick, onLoginClick }) => {
     }
   },[error])
 
+  useEffect(()=>{
+    getUserStatus()
+  },[])
 
   const navigate = useNavigate();
 
@@ -60,6 +89,7 @@ const LoginForm = ({ onSignupClick, onForgotPasswordClick, onLoginClick }) => {
         setMsg("Login Sucessful");
         setLoading(false)
         setSucess(true)
+        navigate('/homes')
       }
     } catch (error) {
       if (error.response) {
@@ -131,6 +161,8 @@ const LoginForm = ({ onSignupClick, onForgotPasswordClick, onLoginClick }) => {
   };
 
   return (
+    <>
+    {!body ? (null):(
     <>
       {loading ? <Loading></Loading> : null}
 
@@ -208,7 +240,7 @@ const LoginForm = ({ onSignupClick, onForgotPasswordClick, onLoginClick }) => {
           Need an account? <button onClick={onSignupClick} className="link-btn">Sign-Up</button>
         </p>
       </div>
-    </>
+    </>)}</>
   );
 };
 

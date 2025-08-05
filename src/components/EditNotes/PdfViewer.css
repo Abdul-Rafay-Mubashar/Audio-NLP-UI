@@ -1,0 +1,118 @@
+/* Main container styles */
+.pdf-viewer-wrapper {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+/* Card styling */
+.pdf-card {
+    width: 100%;
+    max-width: 800px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.pdf-card:hover {
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* Title styling */
+.pdf-title {
+    padding: 16px 20px;
+    margin: 0;
+    background: #f8f9fa;
+    border-bottom: 1px solid #e9ecef;
+    font-size: 1.25rem;
+    color: #333;
+}
+
+/* PDF viewer container */
+.pdf-viewer-container {
+    height: 500px;
+    border-bottom: 1px solid #e9ecef;
+}
+
+/* Controls container */
+.pdf-controls {
+    display: flex;
+    padding: 12px 20px;
+    background: #f8f9fa;
+    gap: 12px;
+}
+
+/* Button styling */
+.pdf-button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.pdf-button:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.pdf-button:hover:not(:disabled) {
+    transform: translateY(-1px);
+}
+
+/* Convert button specific styles */
+.convert-button {
+    background-color: #4CAF50;
+    color: white;
+}
+
+.convert-button:hover:not(:disabled) {
+    background-color: #45a049;
+}
+
+/* Download button specific styles */
+.download-button {
+    background-color: #2196F3;
+    color: white;
+}
+
+.download-button:hover:not(:disabled) {
+    background-color: #0b7dda;
+}
+
+/* Spinner animation */
+.spinner {
+    width: 16px;
+    height: 16px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: white;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .pdf-viewer-container {
+        height: 400px;
+    }
+    
+    .pdf-controls {
+        flex-direction: column;
+    }
+    
+    .pdf-button {
+        width: 100%;
+    }
+}

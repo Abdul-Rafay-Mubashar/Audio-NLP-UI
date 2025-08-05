@@ -1,5 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
+
+import Loading from '../Loading/Loading';
+import Header from '../Homes/Header/Header'
+
 import axios from 'axios';
 
 import './Dashboard.css';
@@ -7,17 +12,60 @@ import './Dashboard.css';
 const Dashboard = () => {
   const [activeTab, setActiveTab] = useState('Home');
   const [showTeacherPanel, setShowTeacherPanel] = useState(false);
-  const [selectedCourse, setSelectedCourse] = useState(null);
+  const [selectedCourse, setSelectedCourse] = useState(true);
   const [showQuizPopup, setShowQuizPopup] = useState(false);
   const [mcqCount, setMcqCount] = useState(5);
   const [selectionMode, setSelectionMode] = useState(false);
   const [selectedGrids, setSelectedGrids] = useState([]);
   const [notes, setNotes] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [body, setBody] = useState(false);
+  const [courseIdQuiz, setCourseIdQuiz] = useState(false);
+  const [isTeacher, setisTeacher] = useState(false);
+
+
+
+
+    const navigate = useNavigate();
+
 
   const location = useLocation()
 
-const getNotes = async(courseId)=>{
+  const getUserStatus = async(courseId) => {
+    try {
     const token = localStorage.getItem('authToken');
+     const response = await axios.get('/api/teacher/getteacherbyJWT', {
+        headers: {
+          'Authorization': `Bearer ${token}`,
+        },
+        
+        
+      })
+      const user = response.data
+      if (user.is_admin){
+          setisTeacher(true)
+      }
+      console.log("Teacher is active")
+      setBody(true)
+    } catch (error) {
+             if (error.response) {
+        if (error.response.status === 401) {
+          
+          navigate('/teacherauth')
+        }
+      navigate('/teacherauth')
+
+    }
+
+  }
+  getNotes(courseId)
+  }
+
+
+const getNotes = async(courseId)=>{
+    setLoading(true)
+    try {
+          const token = localStorage.getItem('authToken');
     const response = await axios.post('/api/notes/getcoursenotes', 
        { course_id: courseId }, 
        {
@@ -28,14 +76,68 @@ const getNotes = async(courseId)=>{
       })
       console.log(response)
       setNotes(response.data)
+
+      setLoading(false)
+      setBody(true)
+
+
+    } catch (error) {
+        if (error.response) {
+        if (error.response.status === 401) {
+          navigate('/teacherauth')
+
+
+        }
+        else if (error.response.status === 404) {
+          navigate('/teacherauth')
+
+
+        }
+        else if (error.response.status === 500) {
+          navigate('/teacherauth')
+
+        }
+      }
+      else if (error.request) {
+          navigate('/teacherauth')
+
+      }
+      else {
+          navigate('/teacherauth')
+
+      }
+    }
+    setLoading(false)
 }
+
+  const navigate_to_quizes=()=>{
+    setLoading(true)
+    navigate('/viewquizes')
+    setLoading(false)
+    localStorage.setItem('editmade','A')
+  }
+
+  const navigate_to_attempt=()=>{
+    setLoading(true)
+    navigate('/quiz-attempt')
+    setLoading(false)
+  }
+  const navigate_to_course_report=()=>{
+    setLoading(true)
+    navigate('/student-course-report')
+    setLoading(false)
+  }
 
   useEffect(()=>{
     const { courseId} = location.state || {}
     console.log("this is courseid in dashboard: ",courseId)
-    getNotes(courseId)
+    localStorage.setItem('courseId', courseId);
+    setCourseIdQuiz(courseId)
+    getUserStatus(courseId)
 
   },[])
+
+
 
   const courses = [
     { id: 1, name: 'Course 1' },
@@ -67,6 +169,8 @@ const getNotes = async(courseId)=>{
       );
     } else {
       setSelectedCourse(courseId);
+      navigate('/edit-notes', { state: { notesId: courseId } });
+
     }
   };
 
@@ -77,7 +181,12 @@ const getNotes = async(courseId)=>{
   };
 
   const handleQuizSubmit = async() => {
-    const token = localStorage.getItem('authToken');
+    setShowQuizPopup(false);
+    setSelectionMode(false);
+    setLoading(true)
+
+    try {
+          const token = localStorage.getItem('authToken');
     
     console.log(selectedGrids)
       const response = await axios.post('/api/quiz/genrates', 
@@ -89,71 +198,93 @@ const getNotes = async(courseId)=>{
         
       })
       console.log(response)
-    alert(`Quiz will be created with ${mcqCount} MCQs for selected courses: ${selectedGrids.join(', ')}`);
+      setLoading(false)
     setShowQuizPopup(false);
     setSelectionMode(false);
     setSelectedGrids([]);
+    localStorage.setItem('editmade','B')
+
+    navigate('/editquiz', { state: { initialQuizData: response.data.formated_quiz} })
+    } catch (error) {
+              if (error.response) {
+        if (error.response.status === 401) {
+          navigate('/teacherauth')
+
+
+        }
+        else if (error.response.status === 404) {
+          navigate('/teacherauth')
+
+
+        }
+        else if (error.response.status === 500) {
+          navigate('/teacherauth')
+
+        }
+      }
+      else if (error.request) {
+          navigate('/teacherauth')
+
+      }
+      else {
+          navigate('/teacherauth')
+
+      }
+    
+    }
+    setLoading(false)
   };
 
+
   return (
-    <div className="dashboard">
+    <>
+    {!body?(null):(
+    <>
+    <Header props={{teacher:isTeacher}}></Header>
+    {loading == true? <Loading></Loading>:null}
+
+    {courses.length !== 0?<div className="dashboard">
       {/* Navigation Bar */}
-      <nav className="navbar">
-        <div className="logo">Logo</div>
-        <div className="nav-links">
-          <button 
-            className={activeTab === 'Home' ? 'active' : ''} 
-            onClick={() => setActiveTab('Home')}
-          >
-            Home
-          </button>
-          <div className="dropdown">
-            <button 
-              className={activeTab === 'Teacher Pannel' ? 'active' : ''}
-              onClick={() => {
-                setActiveTab('Teacher Pannel');
-                setShowTeacherPanel(!showTeacherPanel);
-              }}
-            >
-              Teacher Pannel
-            </button>
-            {showTeacherPanel && (
-              <div className="dropdown-content">
-                {teacherPanelItems.map((item, index) => (
-                  <button key={index} className="dropdown-item">
-                    • {item}
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
-          <button 
-            className={activeTab === 'Records' ? 'active' : ''} 
-            onClick={() => setActiveTab('Records')}
-          >
-            Records
-          </button>
-          <button 
-            className={activeTab === 'About Us' ? 'active' : ''} 
-            onClick={() => setActiveTab('About Us')}
-          >
-            About Us
-          </button>
-        </div>
-        <button className="login-btn">Login/SignUp</button>
-      </nav>
 
       {/* Main Content */}
       <main className="content">
         <div className="content-header">
-          <h2 className="section-title">Notes</h2>
+          {(courses.length!==0 && loading === false)? <h2 className="section-title">Notes</h2>:<h2>You have no notes for this course</h2>}
           {selectedCourse && !selectionMode && (
-            <button 
-              className="select-btn"
-              onClick={() => setSelectionMode(true)}
-            >
-              Select Notes
-            </button>
+          <>
+              {isTeacher === true ? (
+                <>
+                  <button 
+                    className="select-btn"
+                    onClick={() => setSelectionMode(true)}
+                  >
+                    Select Notes
+                  </button>
+                  <button 
+                    className="select-btn"
+                    onClick={() => navigate_to_quizes()}
+                  >
+                    Quizes
+                  </button>
+                </>
+              ) : (
+                <>
+                  <button 
+                    className="select-btn"
+                    onClick={() => navigate_to_attempt()}
+                  >
+                    Attempt Quiz
+                  </button>
+                  <button 
+                    className="select-btn"
+                    onClick={() => navigate_to_course_report()}
+                  >
+                    Course Report
+                  </button>
+                </>
+              )}
+
+            </>
           )}
           {selectionMode && (
             <div className="selection-actions">
@@ -187,7 +318,7 @@ const getNotes = async(courseId)=>{
               `}
               onClick={() => handleCourseClick(note.id)}
             >
-              <div className="course-label">{note.course_id}</div>
+              <div className="course-label">Lecture #</div>
               <div className="course-number">{note.lecture_no}</div>
               {selectionMode && (
                 <div className="selection-checkbox">
@@ -202,7 +333,9 @@ const getNotes = async(courseId)=>{
       {/* Quiz Creation Popup */}
       {showQuizPopup && (
         <div className="popup-overlay">
+
           <div className="quiz-popup">
+
             <h3>Create Quiz</h3>
             <div className="popup-content">
               <label>
@@ -228,7 +361,8 @@ const getNotes = async(courseId)=>{
               </button>
               <button 
                 className="submit-btn"
-                onClick={handleQuizSubmit}
+                onClick={handleQuizSubmit} //comment for testing purpose
+                // onClick={getUpdateQuiz}
               >
                 Create Quiz
               </button>
@@ -236,7 +370,8 @@ const getNotes = async(courseId)=>{
           </div>
         </div>
       )}
-    </div>
+    </div>:<h1>No Notes For Course</h1>}
+    </>)}</>
   );
 };
 

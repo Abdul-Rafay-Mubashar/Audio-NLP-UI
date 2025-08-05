@@ -8,7 +8,7 @@
     /* Optional background */
     min-width: 100vw;
     position: fixed;
-    z-index: 5;
+    z-index: 10;
     opacity: 0.6;
     margin-right: 50%;
 }

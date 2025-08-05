@@ -1,5 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import Loading from '../Loading/Loading';
+import Header from '../Homes/Header/Header'
+
 import './Dashboard.css';
 import axios from 'axios';
 
@@ -13,13 +16,48 @@ const Course = () => {
   const [selectionMode, setSelectionMode] = useState(false);
   const [selectedGrids, setSelectedGrids] = useState([]);
   const [courses, setCourses] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [body, setBody] = useState(false);
+    const [isTeacher, setisTeacher] = useState(false);
+  
+
   const navigate = useNavigate()
 
+  const getUserStatus = async() => {
+    try {
+    const token = localStorage.getItem('authToken');
+     const response = await axios.get('/api/teacher/getteacherbyJWT', {
+        headers: {
+          'Authorization': `Bearer ${token}`,
+        },
+        
+        
+      })
+      const user = response.data
+      if (user.is_admin){
+          setisTeacher(true)
+      }
+      console.log("Teacher is active")
+      setBody(true)
+    } catch (error) {
+             if (error.response) {
+        if (error.response.status === 401) {
+          
+          navigate('/teacherauth')
+        }
+      navigate('/teacherauth')
 
+    }
+
+  }
+  getCourses()
+  }
 
   const getCourses = async() =>{
-    const token = localStorage.getItem('authToken');
-    const response = await axios.get('/api/courses/getcoursesbyuser', {
+    setLoading(true)
+    try {
+      const token = localStorage.getItem('authToken');
+      const response = await axios.get('/api/courses/getcoursesbyuser', {
         headers: {
           'Authorization': `Bearer ${token}`,
         },
@@ -27,10 +65,42 @@ const Course = () => {
       })
       console.log(response)
       setCourses(response.data)
+      setLoading(false)
+      setBody(true)
+    } catch (error) {
+              if (error.response) {
+        if (error.response.status === 401) {
+          navigate('/teacherauth')
+
+
+        }
+        else if (error.response.status === 404) {
+          navigate('/teacherauth')
+
+
+        }
+        else if (error.response.status === 500) {
+          navigate('/teacherauth')
+
+        }
+      }
+      else if (error.request) {
+          navigate('/teacherauth')
+
+      }
+      else {
+          navigate('/teacherauth')
+
+      }
+    }
+    setLoading(false)
   }
 
+
+
+
   useEffect(()=>{
-    getCourses()
+    getUserStatus()
   },[])
 
 
@@ -42,12 +112,14 @@ const Course = () => {
   ];
 
   const handleCourseClick = (courseId) => {
+    setLoading(true)
     console.log("courseId: ",courseId)
       navigate('/dashboard', {
       state: {
         courseId: courseId,
       }
     })
+    setLoading(false)
   };
 
   const handleCreateQuiz = () => {
@@ -64,57 +136,19 @@ const Course = () => {
   };
 
   return (
+    <>
+    {!body?(null):(
+    <>
+    <Header props={{teacher:isTeacher}}></Header>
+    {loading == true? <Loading></Loading>:null}
+
     <div className="dashboard">
       {/* Navigation Bar */}
-      <nav className="navbar">
-        <div className="logo">Logo</div>
-        <div className="nav-links">
-          <button 
-            className={activeTab === 'Home' ? 'active' : ''} 
-            onClick={() => setActiveTab('Home')}
-          >
-            Home
-          </button>
-          <div className="dropdown">
-            <button 
-              className={activeTab === 'Teacher Pannel' ? 'active' : ''}
-              onClick={() => {
-                setActiveTab('Teacher Pannel');
-                setShowTeacherPanel(!showTeacherPanel);
-              }}
-            >
-              Teacher Pannel
-            </button>
-            {showTeacherPanel && (
-              <div className="dropdown-content">
-                {teacherPanelItems.map((item, index) => (
-                  <button key={index} className="dropdown-item">
-                    • {item}
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
-          <button 
-            className={activeTab === 'Records' ? 'active' : ''} 
-            onClick={() => setActiveTab('Records')}
-          >
-            Records
-          </button>
-          <button 
-            className={activeTab === 'About Us' ? 'active' : ''} 
-            onClick={() => setActiveTab('About Us')}
-          >
-            About Us
-          </button>
-        </div>
-        <button className="login-btn">Login/SignUp</button>
-      </nav>
 
       {/* Main Content */}
       <main className="content">
         <div className="content-header">
-          <h2 className="section-title">Courses</h2>
+          {(courses.length!==0 && loading === false)? <h2 className="section-title">Courses</h2>:<h2>You have no course registered</h2>}
           {selectedCourse && !selectionMode && (
             <button 
               className="select-btn"
@@ -122,6 +156,7 @@ const Course = () => {
             >
               Select Courses
             </button>
+
           )}
           {selectionMode && (
             <div className="selection-actions">
@@ -168,6 +203,7 @@ const Course = () => {
       </main>
 
     </div>
+    </>)}</>
   );
 };
 

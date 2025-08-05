@@ -1,6 +1,11 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { FaSearch, FaChevronDown, FaMicrophone, FaStop, FaCheck, FaTimes } from 'react-icons/fa';
 import './Recording.css';
+import Loading from '../Loading/Loading';
+import Danger from '../Loading/DangerAlerts';
+import Sucess from '../Loading/SucessAlerts';
+import Header from '../Homes/Header/Header'
+
 import { useNavigate } from 'react-router-dom';
 
 import axios from 'axios';
@@ -14,6 +19,10 @@ const Recording = () => {
   const [showSubmitButton, setShowSubmitButton] = useState(false);
   const [showEndButton, setShowEndButton] = useState(false);
   const [showConfirmation, setShowConfirmation] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(false);
+  const [sucess, setSucess] = useState(false);
+  const [msg, setMsg] = useState(undefined);
   
   const timerRef = useRef(null);
 
@@ -27,11 +36,14 @@ const mediaRecorderRef = useRef(null);
   const [audioURL, setAudioURL] = useState(null);
   const [isRecording, setIsRecording] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
-
+  const [type, setType] = useState(undefined);
+  const [body, setBody] = useState(false)
   const [isStart, setisStart] = useState(true);
   const [isStop, setIsStop] = useState(false);
   const [isResume, setIsResume] = useState(false);
   const [isEnd, setIsEnd] = useState(false);
+  const [isTeacher, setisTeacher] = useState(false);
+  
   const navigate = useNavigate();
 
 
@@ -141,7 +153,69 @@ const stopRecording = () => {
   const handleSubmitLecture = () => {
     setShowConfirmation(true);
   };
+  const getUserStatus = async() => {
+    try {
+    const token = localStorage.getItem('authToken');
+     const response = await axios.get('/api/teacher/getteacherbyJWT', {
+        headers: {
+          'Authorization': `Bearer ${token}`,
+        },
+        
+        
+      })
+      const user = response.data
+      if (!user.is_admin){
+        navigate('/homes')
+        return
+      }
+      else{
+        setisTeacher(true)
+      }
+      console.log("Teacher is active")
+      setBody(true)
+    } catch (error) {
+             if (error.response) {
+        if (error.response.status === 401) {
+          setMsg(error.response.data.detail)
+          setType('Alert')
+          setError(true)
+          setSucess(false)
+          navigate('/teacherauth')
 
+        }
+        else if (error.response.status === 404) {
+          setMsg(error.response.data.detail)
+          setType('Alert')
+          setError(true)
+          setSucess(false)
+
+        }
+        else if (error.response.status === 500) {
+          setMsg(error.response.data.detail)
+          setType('Alert')
+          setError(true)
+          setSucess(false)
+
+        }
+      }
+      else if (error.request) {
+        setMsg("Network Error")
+        setType('Alert')
+        setError(true)
+        setSucess(false)
+
+      }
+      else {
+        setMsg("An unexpected error occurred")
+        setType('Alert')
+        setError(true)
+        setSucess(false)
+
+      }
+    
+    }
+
+  }
   const handleEndLecture = () => {
     setIsRecording(false);
     setShowSubmitButton(false);
@@ -167,6 +241,7 @@ const stopRecording = () => {
   };
 
   useEffect(() => {
+    getUserStatus()
     return () => {
       if (timerRef.current) {
         clearInterval(timerRef.current);
@@ -175,7 +250,9 @@ const stopRecording = () => {
   }, []);
 
   const uploadLectureAudio = async (file) =>{
-    const token = localStorage.getItem('authToken');
+    setLoading(true)
+    try {
+          const token = localStorage.getItem('authToken');
     const courseName = localStorage.getItem('Course');
     const courseSection = localStorage.getItem('Section');
     const lectureNo = parseInt(localStorage.getItem('lectureNo'))
@@ -193,11 +270,62 @@ const stopRecording = () => {
           'Content-Type': 'multipart/form-data'
         },
         
+        
       })
+    if (response.status === 201) {
+      setType('Alert')
+      setSucess(true)
+      setError(false)
+      setMsg(response.data.message)
+    }
+    } catch (error) {
+        if (error.response) {
+        if (error.response.status === 401) {
+          setMsg(error.response.data.detail)
+          setType('Alert')
+          setError(true)
+          setSucess(false)
+          navigate('/teacherauth')
+
+        }
+        else if (error.response.status === 404) {
+          setMsg(error.response.data.detail)
+          setType('Alert')
+          setError(true)
+          setSucess(false)
+
+        }
+        else if (error.response.status === 500) {
+          setMsg(error.response.data.detail)
+          setType('Alert')
+          setError(true)
+          setSucess(false)
+
+        }
+      }
+      else if (error.request) {
+        setMsg("Network Error")
+        setType('Alert')
+        setError(true)
+        setSucess(false)
+
+      }
+      else {
+        setMsg("An unexpected error occurred")
+        setType('Alert')
+        setError(true)
+        setSucess(false)
+
+      }
+    }
+
+    setLoading(false)
   }
 
     const endLecture = async () =>{
-    const token = localStorage.getItem('authToken');
+      setLoading(true)
+      try {
+            const token = localStorage.getItem('authToken');
     const courseName = localStorage.getItem('Course');
     const courseSection = localStorage.getItem('Section');
     const lectureNo = parseInt(localStorage.getItem('lectureNo'))
@@ -214,44 +342,72 @@ const stopRecording = () => {
         },
         
       })
-    navigate("/homes")
+   if (response.status === 201) {
+      setType('Alert')
+      setSucess(true)
+      setError(false)
+      setMsg(response.data.message)
+      setLoading(false)
+      navigate('/homes')
+
+    }
+      } catch (error) {
+        if (error.response) {
+        if (error.response.status === 401) {
+          setMsg(error.response.data.detail)
+          setType('Alert')
+          setError(true)
+          setSucess(false)
+          navigate('/teacherauth')
+
+        }
+        else if (error.response.status === 404) {
+          setMsg(error.response.data.detail)
+          setType('Alert')
+          setError(true)
+          setSucess(false)
+
+        }
+        else if (error.response.status === 500) {
+          setMsg(error.response.data.detail)
+          setType('Alert')
+          setError(true)
+          setSucess(false)
+
+        }
+      }
+      else if (error.request) {
+        setMsg("Network Error")
+        setType('Alert')
+        setError(true)
+        setSucess(false)
+
+      }
+      else {
+        setMsg("An unexpected error occurred")
+        setType('Alert')
+        setError(true)
+        setSucess(false)
+
+      }
+    
+
+      }
+      setLoading(false)
   }
 
   return (
+    <>
+    {!body ?(null):(
+    <>
+    <Header props={{teacher:isTeacher}}></Header>
+
+    {loading == true? <Loading></Loading>:null}
+
     <div className="teacher-panel-container">
-      <header className="header">
-        <div className="logo">Logo</div>
-
-        <div className={`nav-links ${isMenuOpen ? 'active' : ''}`}>
-          <a href="#home">Home</a>
-
-          <div className="dropdown">
-            <div className="dropdown-header" onClick={toggleTeacherDropdown}>
-              <a href="#teacher" className="dropdown-toggle">Teacher Panel</a>
-              <FaChevronDown className={`dropdown-arrow ${isTeacherDropdownOpen ? 'open' : ''}`} />
-            </div>
-            <div className={`dropdown-menu ${isTeacherDropdownOpen ? 'open' : ''}`}>
-              <a href="../courses">Courses</a>
-              <a href="#record-lectures">Record Lectures</a>
-              <a href="#quiz-generation">Quiz Generation</a>
-            </div>
-          </div>
-
-          <a href="#records">Records</a>
-          <a href="#about">About Us</a>
-
-          <div className="search-container">
-            <input type="text" placeholder="Search" />
-            <FaSearch className="search-icon" />
-          </div>
-        </div>
-
-        <div className="user-icon">
-          <button>Login/SignUp</button>
-        </div>
-      </header>
 
       <div className="recording-controls">
+
         <div className="recording-status">
           {isRecording && (
             <div className="recording-indicator">
@@ -356,6 +512,11 @@ const stopRecording = () => {
         </div>
       )}
     </div>
+    {error==true ? <Danger Type={type} Msg={msg} ></Danger> : null}
+    {sucess=== true ? <Sucess Type={type} Msg={msg} ></Sucess> : null}
+
+    </>
+    )}</>
   );
 };
 
