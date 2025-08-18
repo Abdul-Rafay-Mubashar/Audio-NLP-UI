@@ -35,7 +35,7 @@ function EditNotes() {
       })
       const user = response.data
       if (!user.is_admin){
-        navigate('/homes')// need to uncomment
+        setisTeacher(false)// need to uncomment
 
       }
       else{

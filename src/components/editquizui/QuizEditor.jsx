@@ -390,7 +390,7 @@ const QuizEditor = ({ initialQuizData }) => {
             {/* Unsaved Changes Confirmation */}
             {showSaveConfirmation && (
               <div className="confirmation-modal-overlay">
-                <div className="confirmation-modal">
+                <div className="confirmation-modal-edit">
                   <h3>Unsaved Changes</h3>
                   <p>You have unsaved changes. What would you like to do?</p>
                   <div className="confirmation-buttons">

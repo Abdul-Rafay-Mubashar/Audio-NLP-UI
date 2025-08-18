@@ -118,8 +118,8 @@ const Login = ({ onSwitch, onLoginSuccess }) => {  // Added onLoginSuccess prop
       })
       console.log("Teacher is active")
       const user = response.data
-      if (!user.is_admin){
-        navigate('/student-home')
+      if (!user.data.is_admin){
+        navigate('/homes')
         return
       }
       navigate('/homes')
@@ -151,8 +151,7 @@ const Login = ({ onSwitch, onLoginSuccess }) => {  // Added onLoginSuccess prop
 
             <div className="form-group">
               <label htmlFor="email">Email</label>
-              <div className="input-with-icon">
-                <FiMail className="input-icon" />
+              <div className="input-with-icon-teacher">
                 <input
                   type="email"
                   id="email"
@@ -166,8 +165,8 @@ const Login = ({ onSwitch, onLoginSuccess }) => {  // Added onLoginSuccess prop
 
             <div className="form-group">
               <label htmlFor="password">Password</label>
-              <div className="input-with-icon">
-                {showPassword ? (
+              <div className="input-with-icon-teacher">
+                {/* {showPassword ? (
                   <FiEyeOff
                     className="input-icon clickable"
                     onClick={togglePasswordVisibility}
@@ -177,7 +176,7 @@ const Login = ({ onSwitch, onLoginSuccess }) => {  // Added onLoginSuccess prop
                     className="input-icon clickable"
 
                   />
-                )}
+                )} */}
                 <input
                   type={showPassword ? "text" : "password"}
                   id="password"

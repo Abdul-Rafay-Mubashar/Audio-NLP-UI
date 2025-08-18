@@ -174,7 +174,6 @@ const LoginForm = ({ onSignupClick, onForgotPasswordClick, onLoginClick }) => {
           {sucess ? <Sucess Type={type} Msg={msg} ></Sucess> : null}
           <div className="form-group">
             <div className="input-with-icon">
-              <FaEnvelope className="input-icons" />
               <input
                 type="email"
                 placeholder='Email'
@@ -187,7 +186,6 @@ const LoginForm = ({ onSignupClick, onForgotPasswordClick, onLoginClick }) => {
 
           <div className="form-group">
             <div className="input-with-icon">
-              <FaLock className="input-icons" />
               <input
                 type="password"
                 placeholder='Password'
@@ -203,7 +201,7 @@ const LoginForm = ({ onSignupClick, onForgotPasswordClick, onLoginClick }) => {
         </form>
 
         <div className="social-login">
-          <p className="divider">Or continue as <Link to="/teacherauth"> teacher</Link></p>
+          <p className="divider">Or continue as <Link to="/teacherauth"><span> teacher</span></Link></p>
           <div className="social-icons">
             <button
               className="social-btn google"

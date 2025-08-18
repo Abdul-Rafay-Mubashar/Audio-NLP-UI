@@ -211,7 +211,7 @@
   z-index: 1000;
 }
 
-.confirmation-modal,
+.confirmation-modal-edit,
 .datetime-modal {
   background-color: white;
   padding: 25px;
@@ -226,7 +226,7 @@
   max-width: 400px;
 }
 
-.confirmation-modal h3,
+.confirmation-modal-edit h3,
 .datetime-modal h3 {
   margin-top: 0;
   color: #333;
@@ -333,7 +333,7 @@
     margin-top: 10px;
   }
 
-  .confirmation-modal,
+  .confirmation-modal-edit,
   .datetime-modal {
     padding: 20px;
   }
