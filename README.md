@@ -1,3 +1,40 @@
+🎓 Audio NLP – Frontend (AI-Powered Learning Management System)
+📌 Overview
+
+This is the frontend application of the Audio NLP AI-Powered Learning Management Platform. It provides an intuitive and responsive interface for both Teachers and Students, enabling seamless interaction with AI-generated educational content.
+
+The system connects to a powerful backend that processes audio lectures using Whisper AI, GPT, and NLP models, and delivers structured learning materials in real time.
+
+🎯 Key Features
+👨‍🏫 Teacher Panel
+🎙️ Upload and manage lecture audio sessions
+🧠 View AI-generated structured notes
+📄 Download notes in PDF & Word format edit them and again upload
+📝 Create, edit, and schedule quizzes
+✏️ Modify AI-generated content (questions, options, answers)
+📊 View student performance analytics
+🔔 Receive notifications for student activity
+
+🎓 Student Panel
+📚 Access AI-generated lecture notes instantly
+🧪 Attempt timed quizzes in real time
+⏱️ Auto-submit quizzes on deadline expiry
+📊 View results and performance history
+🔔 Get notifications for new quizzes and updates
+
+Teacher uploads or manages lecture content
+Backend processes audio → transcribes → generates notes
+Frontend fetches structured notes & displays them
+Teacher generates quizzes from notes
+Students receive quizzes and attempt them in UI
+Results are displayed in dashboards
+
+⚙️ Tech Stack
+⚛️ React.js (Frontend UI)
+🎨 Bootstrap CSS (Styling)
+🔄 Axios (Backend communication)
+
+
 # Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
