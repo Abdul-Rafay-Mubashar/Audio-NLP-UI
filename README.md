@@ -64,3 +64,8 @@ The frontend integrates with a powerful backend that uses **Whisper AI, GPT, and
 * Axios
 
 ---
+
+🔮 Future Improvements
+
+Dark mode support
+Mobile responsiveness enhancements
