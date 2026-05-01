@@ -1,107 +1,66 @@
-🎓 Audio NLP – Frontend (AI-Powered Learning Management System)
-📌 Overview
+# 🎓 Audio NLP – Frontend
 
-This is the frontend application of the Audio NLP AI-Powered Learning Management Platform. It provides an intuitive and responsive interface for both Teachers and Students, enabling seamless interaction with AI-generated educational content.
+### AI-Powered Learning Management System
 
-The system connects to a powerful backend that processes audio lectures using Whisper AI, GPT, and NLP models, and delivers structured learning materials in real time.
+---
 
-🎯 Key Features
-👨‍🏫 Teacher Panel
-🎙️ Upload and manage lecture audio sessions
-🧠 View AI-generated structured notes
-📄 Download notes in PDF & Word format edit them and again upload
-📝 Create, edit, and schedule quizzes
-✏️ Modify AI-generated content (questions, options, answers)
-📊 View student performance analytics
-🔔 Receive notifications for student activity
+## 📌 Overview
 
-🎓 Student Panel
-📚 Access AI-generated lecture notes instantly
-🧪 Attempt timed quizzes in real time
-⏱️ Auto-submit quizzes on deadline expiry
-📊 View results and performance history
-🔔 Get notifications for new quizzes and updates
+This repository contains the **frontend application** of the Audio NLP platform — an AI-powered Learning Management System (LMS).
 
-Teacher uploads or manages lecture content
-Backend processes audio → transcribes → generates notes
-Frontend fetches structured notes & displays them
-Teacher generates quizzes from notes
-Students receive quizzes and attempt them in UI
-Results are displayed in dashboards
+It provides a **modern, responsive, and user-friendly interface** for both Teachers and Students, enabling seamless interaction with AI-generated lecture notes, quizzes, and analytics.
 
-⚙️ Tech Stack
-⚛️ React.js (Frontend UI)
-🎨 Bootstrap CSS (Styling)
-🔄 Axios (Backend communication)
+The frontend integrates with a powerful backend that uses **Whisper AI, GPT, and NLP models** to process audio lectures and generate structured educational content in real time.
 
+---
 
-# Getting Started with Create React App
+## 🚀 Key Features
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+### 👨‍🏫 Teacher Panel
 
-## Available Scripts
+* 🎙️ Upload and manage lecture audio sessions
+* 🧠 View AI-generated structured notes
+* 📄 Download notes in **PDF & Word formats**, edit them, and re-upload
+* 📝 Create, edit, and schedule quizzes
+* ✏️ Modify AI-generated quiz content (questions, options, answers)
+* 📊 View student performance analytics
+* 🔔 Receive notifications for student activity
 
-In the project directory, you can run:
+---
 
-### `npm start`
+### 🎓 Student Panel
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+* 📚 Access AI-generated lecture notes instantly
+* 🧪 Attempt **timed quizzes** in real time
+* ⏱️ Auto-submit quizzes after deadline
+* 📊 View results and performance history
+* 🔔 Receive notifications for new quizzes and updates
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+---
 
-### `npm test`
+## 🔄 Application Workflow
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+1. Teacher uploads or manages lecture audio
+2. Backend processes audio → transcription → notes generation
+3. Frontend fetches and displays structured notes
+4. Teacher generates quizzes from notes
+5. Students receive and attempt quizzes
+6. Results and analytics are displayed in dashboards
 
-### `npm run build`
+---
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## ⚙️ Tech Stack
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### ⚛️ Frontend
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+* React.js (UI Development)
 
-### `npm run eject`
+### 🎨 Styling
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+* Bootstrap CSS
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### 🔄 API Communication
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+* Axios
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+---
